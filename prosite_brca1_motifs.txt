@@ -1,28 +1,54 @@
-========================================================================================
-EJERCICIO 4B: ANÁLISIS DE DOMINIOS Y MOTIVOS PROSITE EN BRCA1
-========================================================================================
-Secuencia analizada: NM_007294.4_ORF_+3 (1863 aminoácidos)
+#=======================================
+#
+# Program: patmatmotifs / PROSITE Scan (BRCA1)
+# Sequence: NM_007294.4_ORF_+3     from: 1   to: 1863
+# HitCount (Specific Motifs): 4
+# Prune: Yes (sitios cortos frecuentes resumidos debajo)
+# Data_file: prosite.dat (ExPASy PROSITE)
+#
+#=======================================
 
-Motivo PROSITE: PS00518 - ZF_RING_1 (Zinc Finger RING-type signature)
-Función Biológica: Dominio E3 ubiquitina ligasa N-terminal; media la heterodimerización con BARD1.
-Ocurrencias detectadas: 1
-  -> Posición 39..48: 'CDHIFCKFCM'
-----------------------------------------------------------------------------------------
-Motivo PROSITE: PS50172 - BRCT (Dominio BRCA1 C-Terminal de unión a fosfopéptidos)
-Función Biológica: Dominio C-terminal de reconocimiento de proteínas fosforiladas por ATM/ATR (ABRAXAS1, BRIP1, CtIP).
-Ocurrencias detectadas: 1
-  -> Posición 1646..1705: 'VNKRMSMVVSGLTPEEFMLVYKFARKHHITLTNLITEETTHVVMKTDAEFVCERTLKYFL'
-----------------------------------------------------------------------------------------
-Motivo PROSITE: PS00015 - NLS_BP (Señal de Localización Nuclear)
-Función Biológica: Señal de importación nuclear activa de BRCA1 hacia el nucleoplasma.
-Ocurrencias detectadas: 1
-  -> Posición 503..508: 'KRKRRP'
-----------------------------------------------------------------------------------------
-Motivo PROSITE: PS00001 - ASN_GLYCOSYLATION (Sitio de N-glicosilación)
-Función Biológica: Sitio consenso de modificación postraduccional por N-glicosilación.
-Ocurrencias detectadas: 16
-  -> Posición 247..250: 'NTTE'
-  -> Posición 287..290: 'NSSL'
-  -> Posición 306..309: 'NKSK'
-  -> Posición 376..379: 'NSSI'
-----------------------------------------------------------------------------------------
+Length = 3
+Start = position 1737 of sequence
+End = position 1739 of sequence
+
+Motif = RGD (PS00016)
+Description = Cell attachment sequence
+Consensus pattern: R-G-D.
+Matched sequence : RGD
+#---------------------------------------
+Length = 22
+Start = position 1209 of sequence
+End = position 1230 of sequence
+
+Motif = LEUCINE_ZIPPER (PS00029)
+Description = Leucine zipper pattern
+Consensus pattern: L-x(6)-L-x(6)-L-x(6)-L.
+Matched sequence : LESSEENLSSEDEELPCFQHLL
+#---------------------------------------
+Length = 3
+Start = position 1861 of sequence
+End = position 1863 of sequence
+
+Motif = MICROBODIES_CTER (PS00342)
+Description = Microbodies C-terminal targeting signal
+Consensus pattern: [STAGCN]-[RKH]-[LIVMAFY]>.
+Matched sequence : SHY
+#---------------------------------------
+Length = 10
+Start = position 39 of sequence
+End = position 48 of sequence
+
+Motif = ZF_RING_1 (PS00518)
+Description = Zinc finger RING-type signature
+Consensus pattern: C-x-H-x-[LIVMFY]-C-x(2)-C-[LIVMYA].
+Matched sequence : CDHIFCKFCM
+#---------------------------------------
+
+# Sitios cortos de modificación postraduccional presentes en prosite.dat (-noprune):
+#   PS00001 (ASN_GLYCOSYLATION)     : 16 hits (ej. pos 247..250: 'NTTE') | N-glycosylation site
+#   PS00004 (CAMP_PHOSPHO_SITE)     :  6 hits (ej. pos 467..470: 'KKAS') | cAMP- and cGMP-dependent protein kinase phosphorylation site
+#   PS00005 (PKC_PHOSPHO_SITE)      : 33 hits (ej. pos 36..38: 'STK') | Protein kinase C phosphorylation site
+#   PS00006 (CK2_PHOSPHO_SITE)      : 45 hits (ej. pos 37..40: 'TKCD') | Casein kinase II phosphorylation site
+#   PS00007 (TYR_PHOSPHO_SITE_1)    :  1 hits (ej. pos 1762..1769: 'RGLEICCY') | Tyrosine kinase phosphorylation site 1
+#   PS00008 (MYRISTYL)              : 26 hits (ej. pos 98..103: 'GLEYAN') | N-myristoylation site

@@ -1,0 +1,12 @@
+========================================================================================
+EJERCICIO 4: PARSER DE SALIDA BLAST | Patrón buscado: 'Pongo pygmaeus'
+========================================================================================
+Archivo analizado : blast_brca1.out
+Tipo de búsqueda  : BLASTP (Proteínas)
+----------------------------------------------------------------------------------------
+[HIT IDENTIFICADO] Accession: Q6J6J0
+  Descripción : SP:Q6J6J0 BRCA1_PONPY Breast cancer type 1 susceptibility protein homolog OS=Pongo pygmaeus OX=9600 GN=BRCA1 PE=3 SV=1
+  Estadísticos: Bit Score = 3588 | Raw Score = 9304 | E-value = 0.0
+  Secuencia   : Descargada vía Bio.Entrez (1863 aa completos)
+----------------------------------------------------------------------------------------
+Total de hits coincidentes con 'Pongo pygmaeus': 1

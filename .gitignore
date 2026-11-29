@@ -2,7 +2,15 @@
 .DS_Store
 __pycache__/
 *.pyc
+prosite.dat
 blast_ebi.*
-Bioinformatica - TP - cancer de mama - trabajo inicial nuestro.pdf
-Consigna TP Bioinformatica-2026 - Parte 1.pdf
+Consigna TP Bioinformatica-2026*.pdf
+definitivos/
+*DEF.docx
+*DEF.pdf
 *Grupo E.docx
+Trabajo Práctico de Bioinformática - Cáncer de Mama (BRCA1).docx
+Guion_exposicion_BRCA1.docx
+Presentacion_BRCA1.pptx
+Presentacion - TP Bioinformatica - BRCA1 (Ej7).pdf
+Resumen_Correcciones_TP_Bioinformatica.docx

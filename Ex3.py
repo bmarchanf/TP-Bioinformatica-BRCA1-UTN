@@ -2,11 +2,13 @@
 """
 Trabajo Práctico de Bioinformática - Curso K5561 (UTN.BA)
 Ejercicio 3: Alineamiento Múltiple de Secuencias (MSA) con Clustal Omega y Biopython
-Gen de estudio: BRCA1 (Ortólogos en Mamíferos)
+Gen de estudio: BRCA1 (Secuencia humana + 7 ortólogos identificados en BLAST)
 """
 
 import os
 import time
+import shutil
+import subprocess
 import urllib.request
 import urllib.parse
 from Bio import AlignIO
@@ -16,7 +18,7 @@ ORTOGOS_BRCA1 = [
     ("Homo_sapiens", "P38398", "Humano (Consulta)"),
     ("Pan_troglodytes", "Q9GKK8", "Chimpancé"),
     ("Gorilla_gorilla", "Q6J6I8", "Gorila"),
-    ("Pongo_pygmaeus", "Q6J6J0", "Orangután"),
+    ("Pongo_pygmaeus", "Q6J6J0", "Orangután de Borneo"),
     ("Macaca_mulatta", "Q6J6I9", "Macaco Rhesus"),
     ("Canis_lupus_familiaris", "Q95153", "Perro"),
     ("Bos_taurus", "Q864U1", "Bovino"),
@@ -25,6 +27,7 @@ ORTOGOS_BRCA1 = [
 
 
 def descargar_ortologos(fasta_in="msa_input.fasta"):
+    """Descarga en formato FASTA las secuencias completas de los ortólogos desde UniProtKB."""
     bloques = []
     for especie, acc, _ in ORTOGOS_BRCA1:
         url = f"https://rest.uniprot.org/uniprotkb/{acc}.fasta"
@@ -35,9 +38,46 @@ def descargar_ortologos(fasta_in="msa_input.fasta"):
         bloques.append(f">{especie}_BRCA1_{acc}\n{secuencia}")
     with open(fasta_in, "w", encoding="utf-8") as f:
         f.write("\n".join(bloques) + "\n")
+    print(f"[MSA] Secuencias descargadas en '{fasta_in}'.")
+
+
+def ejecutar_clustal_omega(fasta_in="msa_input.fasta", fasta_aln="msa_output.fasta", clustal_aln="msa_output.aln"):
+    """Ejecuta Clustal Omega localmente si está instalado o mediante el servicio REST de EMBL-EBI."""
+    if shutil.which("clustalo"):
+        subprocess.run(["clustalo", "-i", fasta_in, "-o", fasta_aln, "--outfmt=fa", "--force"], check=True)
+        subprocess.run(["clustalo", "-i", fasta_in, "-o", clustal_aln, "--outfmt=clu", "--force"], check=True)
+        return
+
+    with open(fasta_in, "r", encoding="utf-8") as f:
+        secuencias = f.read()
+
+    base_url = "https://www.ebi.ac.uk/Tools/services/rest/clustalo"
+    datos = urllib.parse.urlencode({
+        "email": "bmarchanfiguera@gmail.com",
+        "sequence": secuencias,
+        "stype": "protein",
+        "outfmt": "fa",
+    }).encode("utf-8")
+
+    req = urllib.request.Request(f"{base_url}/run", data=datos)
+    job_id = urllib.request.urlopen(req).read().decode("utf-8").strip()
+    print(f"[Clustal Omega EBI] Job enviado: {job_id}. Esperando finalización...")
+
+    while True:
+        estado = urllib.request.urlopen(f"{base_url}/status/{job_id}").read().decode("utf-8").strip()
+        if estado == "FINISHED":
+            break
+        if estado in ("ERROR", "FAILURE", "NOT_FOUND"):
+            raise RuntimeError(f"Error en Clustal Omega EBI: {estado}")
+        time.sleep(3)
+
+    res_fa = urllib.request.urlopen(f"{base_url}/result/{job_id}/aln-fasta").read().decode("utf-8")
+    with open(fasta_aln, "w", encoding="utf-8") as f:
+        f.write(res_fa)
 
 
 def analizar_msa(fasta_aln="msa_output.fasta", reporte_txt="msa_identity_report.txt"):
+    """Calcula la matriz de identidad pareada y las columnas invariantes del alineamiento."""
     aln = AlignIO.read(fasta_aln, "fasta")
     n = len(aln)
     ncols = aln.get_alignment_length()
@@ -88,4 +128,6 @@ def analizar_msa(fasta_aln="msa_output.fasta", reporte_txt="msa_identity_report.
 if __name__ == "__main__":
     if not os.path.exists("msa_input.fasta"):
         descargar_ortologos()
+    if not os.path.exists("msa_output.fasta"):
+        ejecutar_clustal_omega()
     analizar_msa()
